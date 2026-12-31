@@ -1,0 +1,9 @@
+// lessons, brain games, money, discipline
+const {chromium}=require('playwright');const D=(require('path').join(__dirname,'..')+'/');
+(async()=>{const b=await chromium.launch(),er=[],L=(...a)=>console.log(...a);const open=async(pre,o={})=>{const c=await b.newContext({viewport:{width:1440,height:900},...o}),p=await c.newPage();p.setDefaultTimeout(5000);p.on('pageerror',e=>er.push(e.message));if(pre)await p.addInitScript(pre);await p.goto('file://'+D+'dist/index.html');await p.waitForTimeout(500);await p.click('[data-v=mind]');return p};
+const S=p=>p.evaluate(()=>JSON.parse(localStorage.lockedin)),T=async(p,s)=>(await p.innerText(s)).replace(/\n+/g,' ');
+// money and discipline
+const m=await open();await m.click('[data-v=money]');const say=async t=>{await m.fill('#said',t);await m.press('#said','Enter');await m.waitForTimeout(100);return T(m,'#told')};L('5 money |',await say('got paid $1,500 for a site'),'|',await say('made 2k from reels'));await m.fill('#inc','8,000');await m.press('#inc','Enter');L(' ',await m.innerText('#mnow'),'|',await m.innerText('#mline'));await m.fill('#mamt','$250');await m.fill('#mname','logo');await m.press('#mname','Enter');L('  form |',await m.innerText('#mnow'));await m.click('[data-mx]');L('  remove |',await m.innerText('#mnow'));await m.click('#told button');L('  undo |',await m.innerText('#mnow'));
+L('  not money |',await say('made 2 reels'),'|',await m.innerText('#mnow'));
+await m.click('[data-v=goals]');L('6 screen |',await say('screen time 3h 20m'),await m.inputValue('#scr'));await m.fill('#scr','banana');await m.press('#scr','Enter');L('  bad |',await T(m,'#told'),await m.inputValue('#scr'));await m.reload();await m.click('[data-v=money]');L('  reload keeps',await m.innerText('#mnow'),await m.inputValue('#inc'));
+L('errors',er);await b.close()})().catch(e=>{console.log('FAIL',e.message);process.exit(1)})

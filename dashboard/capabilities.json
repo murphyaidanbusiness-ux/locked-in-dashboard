@@ -1,0 +1,38 @@
+{
+  "assets": {},
+  "db": {},
+  "desktop": {},
+  "dictation": {},
+  "mcp": {
+    "servers": [
+      {
+        "server": "Google Calendar",
+        "tools": [
+          "list_calendars",
+          "list_events",
+          "create_event",
+          "update_event",
+          "delete_event"
+        ]
+      },
+      {
+        "server": "Upload Post",
+        "tools": [
+          "get_analytics"
+        ]
+      },
+      {
+        "server": "Plaid",
+        "tools": [
+          "list_accounts",
+          "get_balances",
+          "search_transactions"
+        ]
+      }
+    ]
+  },
+  "sample": {
+    "images": true
+  },
+  "user": {}
+}

@@ -1,0 +1,8 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),er=[],p=await b.newPage({viewport:{width:1440,height:900}});p.setDefaultTimeout(5000);p.on('pageerror',e=>er.push(e.message));await p.goto('file://'+require('path').join(__dirname,'../dist/index.html'));
+const x=async l=>console.log(l,'|',await p.innerText('#lvt'),'|',await p.innerText('#lvx'),'| pop',await p.textContent('#pop'));await x('blank');
+const h=p.locator('[data-h]');for(let i=0;i<4;i++)await h.nth(i).click();await x('4 ticks =40');await p.click('#lock');await x('locked =100');await h.nth(0).click();await x('untick unlocks =40');await h.nth(0).click();
+await p.fill('#said','gym at 8, read');await p.press('#said','Enter');await p.locator('[data-p]').first().click();await x('+plan 5 =55');
+await p.fill('#said','bench 185 5x5');await p.click('#logit');for(let i=0;i<4;i++)await p.click('[data-w="24"]');await p.click('[data-v=day]');await x('+train 20 +water 10 =85');await p.reload();await x('reload same');
+await p.evaluate(()=>set.open=true);await p.click('#demo');await x('sample');await p.evaluate(()=>set.open=true);await p.click('#demo');await x('back to real');
+await p.click('[data-v=body]');await p.waitForTimeout(500);console.log('potion redraw ms',await p.evaluate(async()=>{const f=document.querySelector('#flask');const t=performance.now();for(let i=0;i<20;i++)W(f,'Flask',{f:1,label:'x'});return((performance.now()-t)/20).toFixed(1)}));
+let l=1,q=365*(50+50+20+20+10);while(q>=50+10*l){q-=50+10*l;l++}console.log('perfect year level',l,'errors',er);await b.close()})()

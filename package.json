@@ -1,0 +1,11 @@
+{
+  "name": "locked-in-dashboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node dashboard/build.mjs",
+    "test": "node dashboard/tests/run.mjs",
+    "check": "npm run build && npm test"
+  },
+  "devDependencies": { "playwright": "1.63.0" }
+}
