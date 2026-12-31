@@ -21,7 +21,7 @@ function first(docs){const R=new Map(docs.map(d=>[d.id,d.data()])),P=R.get('prof
 function take2(snap){if(snap.metadata.fromCache)return;if(!live)first(snap.docs);let ch=false;const ids=new Set();
  for(const d of snap.docs){const k=d.id==='profile'||d.id==='learn'?d.id:d.id.slice(1);ids.add(k);if(seen.get(k)===d||dirty[k]||sending.has(k)||d.metadata.hasPendingWrites)continue;seen.set(k,d);const b=JSON.parse(JSON.stringify(d.data()));
   if(k==='profile'){real.habits=b.habits||real.habits;real.goals=b.goals||real.goals;real.wgoal=b.wgoal;real.inc=b.inc;real.top=b.top;real.supps=b.supps||null;real.pgoal=b.pgoal;real.cgoal=b.cgoal;real.meals=b.meals||null;real.me=b.me||null}else if(k==='learn')real.learn={got:{},made:[],...b};else if(/^\d{4}-\d\d-\d\d$/.test(k))real.days[k]=shape(b);ch=true}
- store();meIn();ivMaybe();if(ch&&!sample){if(!$('glist').contains(document.activeElement))goals();draw()}
+ store();meIn();if(ivOn()&&!iv.redo&&!isNew())ivClose();ivMaybe();if(ch&&!sample){if(!$('glist').contains(document.activeElement))goals();draw()}
  if(Object.keys(dirty).length)push(0);else say('Saved to your Claude account')}
 const start=(async()=>{const c=window.claude;c?.use?.('desktop').then(async d=>{if(!d)return;if(d.app?.dock){const v=document.createElement('canvas');v.width=v.height=256;const g=v.getContext('2d'),G=g.createLinearGradient(0,0,0,256);G.addColorStop(0,'#5a2440');G.addColorStop(.6,'#d9663c');G.addColorStop(1,'#1a0d18');g.fillStyle=G;g.fillRect(0,0,256,256);g.fillStyle='#ffd08a';g.beginPath();g.arc(128,150,62,0,7);g.fill();g.fillStyle='#1a0d18';g.fillRect(0,168,256,88);d.app.dock.setIcon(v.toDataURL('image/png')).catch(()=>{});return}
  const B=$('inst'),paint=s=>{if(s==='cancelled'||s==='opened')return;const o=s==='installed'&&d.install.open;B.hidden=!(o||s==='available');B.textContent=o?'Open the app':'Install as an app';B.onclick=()=>d.install[o?'open':'request']().then(paint,()=>{B.hidden=true})};paint(await d.install.state())}).catch(()=>{});
@@ -34,7 +34,8 @@ const start=(async()=>{const c=window.claude;c?.use?.('desktop').then(async d=>{
   brStart(c,db,id);col=db.collection('data/users/'+id);const t=setTimeout(()=>say('Can’t reach your saved data yet. Kept on this device.'),10000);
   col.onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(t);take2(s)},()=>{clearTimeout(t);live=false;ivMaybe();say('Lost the connection. Saved on this device; reload to sync.')})}
  catch{ivMaybe();say('Saved on this device only')}});
-$('art').src=SC[scn].f;theme();goals();if(isNew()){document.documentElement.classList.add('ivwait');setTimeout(()=>document.documentElement.classList.remove('ivwait'),5000)}meIn();addEventListener('resize',lay);idb('readonly',s=>s.get('img')).then(m=>m&&bg(m)).catch(()=>{});
+// a slow account never means the generic page: ask now, and take2 steps aside if they turn out to be set up
+$('art').src=SC[scn].f;theme();goals();if(isNew()){document.documentElement.classList.add('ivwait');setTimeout(ivMaybe,5000)}meIn();addEventListener('resize',lay);idb('readonly',s=>s.get('img')).then(m=>m&&bg(m)).catch(()=>{});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('set').open){$('set').open=false;$('set').firstElementChild.focus()}});$('set').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('set').contains(e.relatedTarget))$('set').open=false});addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>40),{passive:true});
 // keep the keyboard where it was when a card redraws itself
 $('mindv').addEventListener('click',()=>setTimeout(()=>{if(view==='mind'&&document.activeElement===document.body){const h=$('lesson').querySelector('h3,h2');h.tabIndex=-1;h.focus({preventScroll:true})}}));

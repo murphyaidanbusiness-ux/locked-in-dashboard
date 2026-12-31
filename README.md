@@ -15,7 +15,7 @@ You need a Claude plan that includes Claude Code (Pro, Max, Ultra, Team or Enter
    > Set this dashboard up as my own private artifact. Follow CLAUDE.md.
 
 4. Claude gives you a link. Open it. Before you type anything personal, click **Share** at the top and check it says **Only people invited**, with nobody invited.
-5. Answer the interview.
+5. Answer the interview. This is what sets it up around your goals. If you skipped it, open **Settings** and choose **Redo the interview**.
 
 ## Download it as an app
 
