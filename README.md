@@ -47,4 +47,5 @@ This isn't medical advice. Food numbers are estimates.
 ## Credits
 
 - Paintings, all in the public domain: *Twilight in the Wilderness*, Frederic Edwin Church, 1860. *Destruction*, from *The Course of Empire*, Thomas Cole, 1836. *Among the Sierra Nevada, California*, Albert Bierstadt, 1868. *The Ninth Wave*, Ivan Aivazovsky, 1850. *Mount Vesuvius at Midnight*, Albert Bierstadt, 1868.
+- Two bonus backgrounds: Guts, from *Berserk* by Kentaro Miura. These are not free to reuse. All rights belong to their owners.
 - Muscle figure: BodyParts3D, © The Database Center for Life Science, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), smoothed and cut along the borders between muscles.

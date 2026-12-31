@@ -67,7 +67,9 @@ const SC={twilight:{f:'twilight.jpg',alt:'Burning red clouds over a dark lake an
  empire:{f:'empire.jpg',alt:'A city falling in a storm, beside a giant statue of a warrior',note:'Destruction, from The Course of Empire. Thomas Cole, 1836',at:'75% 35%',b:[1920,0,1600,420,.82,.5,.52,.62]},
  sierra:{f:'sierra.jpg',alt:'Light breaking through clouds over a mountain lake',note:'Among the Sierra Nevada, California. Albert Bierstadt, 1868',at:'55% 40%',b:[1920,0,1120,420,.6,.5,.52,.55]},
  wave:{f:'wave.jpg',alt:'Survivors on a broken mast facing a huge wave at sunrise',note:'The Ninth Wave. Ivan Aivazovsky, 1850',at:'62% 50%',b:[1920,0,1180,640,.62,.55,.48,.55]},
- vesuvius:{f:'vesuvius.jpg',alt:'Mount Vesuvius erupting at midnight under a moon',note:'Mount Vesuvius at Midnight. Albert Bierstadt, 1868',at:'35% 35%',b:[1920,0,600,420,.42,.5,.46,.5]}};
+ vesuvius:{f:'vesuvius.jpg',alt:'Mount Vesuvius erupting at midnight under a moon',note:'Mount Vesuvius at Midnight. Albert Bierstadt, 1868',at:'35% 35%',b:[1920,0,600,420,.42,.5,.46,.5]},
+ guts:{f:'guts.jpg',alt:'Guts from Berserk sitting in black armour, looking up at a full moon and stars',note:'Guts, from Berserk by Kentaro Miura',at:'60% 60%',b:[1980,0,1050,690,.6,.66,.62,.56]},
+ ship:{f:'ship.jpg',alt:'Guts from Berserk, wrapped in bandages, sitting in an open wooden window at night under a crescent moon',note:'Guts at the window, from Berserk by Kentaro Miura',at:'62% 25%',b:[2243,0,1340,120,.639,.16,.58,.7,1.12]}};
 $('scenes').innerHTML=Object.keys(SC).map((k,i,a)=>`<button data-bg="${k}" title="${SC[k].note}" aria-label="${SC[k].note}" style="background-position:${100*i/(a.length-1)}% 0"></button>`).join('');
 let scn='twilight';try{const q=localStorage.getItem(KEY+'bg');if(SC[q])scn=q}catch{}
 function theme(){const c=SC[scn];document.body.dataset.bg=scn;$('art').alt=mine?'Your own background image':c.alt;for(const b of document.querySelectorAll('#scenes button'))b.setAttribute('aria-pressed',!mine&&b.dataset.bg===scn);const v=n=>getComputedStyle(document.body).getPropertyValue(n).trim();window.Body?.tint(v('--a1'),v('--a2'),v('--a3'));}
